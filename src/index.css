@@ -1,0 +1,57 @@
+.line {
+  text-decoration: line-through;
+}
+
+.main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 15px;
+  border-radius: 1rem;
+  border: 1px solid teal;
+  display: flex;
+  flex-direction: column;
+  background-color: teal;
+  color: #fff;
+}
+
+.add {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.add_btn {
+  padding: 15px 25px;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 3px;
+}
+.list-items {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.item {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  border-radius: 2px;
+  border: 1px solid #fff;
+  gap: 5px;
+}
+.item-btn {
+  padding: 10px 15px;
+  background-color: #fff;
+  text-transform: uppercase;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  transition: 1s ease;
+  letter-spacing: 0.3px;
+}
+.item-btn:hover {
+  background-color: yellow;
+}
