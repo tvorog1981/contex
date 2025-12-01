@@ -29,24 +29,25 @@ const Main = createContext();
 export const Manager = ({ children, initState }) => {
   const [state, setState] = useState(initState);
 
-  const addTodo = (s, data) => {
-    console.log(s);
-    setState({ state: { ...s.state, todos: [...s.state.todos, data] } });
+  const addTodo = (data) => {
+    setState({
+      state: { ...state.state, todos: [...state.state.todos, data] },
+    });
   };
-  const removeTodo = (s, id) => {
+  const removeTodo = (id) => {
     setState({
       state: {
-        ...s.state,
-        todos: [...s.state.todos.filter((elem) => id != elem.id)],
+        ...state,
+        todos: [...state.state.todos.filter((elem) => id != elem.id)],
       },
     });
   };
-  const complitedTodo = (s, idTodo) => {
+  const complitedTodo = (idTodo) => {
     setState({
       state: {
-        ...s.state,
+        ...state,
         todos: [
-          ...s.state.todos.map((elem) => {
+          ...state.state.todos.map((elem) => {
             if (elem.id === idTodo) {
               return { ...elem, complited: !elem.complited };
             } else {

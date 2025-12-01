@@ -8,11 +8,13 @@ function App() {
   // console.log(getTodo(state));
   // addTodo();
   console.log(state);
-  useEffect(() => {}, [state, addTodo]);
+
   const [todo, setTodo] = useState("");
   const addTodoLocale = () => {
-    addTodo(state, { id: Date.now(), todo: todo, complited: false });
+    addTodo({ id: Date.now(), todo: todo, complited: false });
+    setTodo("");
   };
+  // useEffect(() => {}, [state, addTodoLocale]);
   return (
     <div className="main">
       <div className="add">
@@ -35,13 +37,13 @@ function App() {
                 <div className={todo.complited ? "line" : ""}>{todo.todo}</div>
                 <button
                   className="item-btn"
-                  onClick={() => removeTodo(state, todo.id)}
+                  onClick={() => removeTodo(todo.id)}
                 >
                   delete
                 </button>
                 <button
                   className="item-btn"
-                  onClick={() => complitedTodo(state, todo.id)}
+                  onClick={() => complitedTodo(todo.id)}
                 >
                   complited
                 </button>
